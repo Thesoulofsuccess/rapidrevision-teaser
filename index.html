@@ -425,6 +425,52 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,200%);background:var(--navy);color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;z-index:40;transition:transform .5s var(--ease)}
 .toast.show{transform:translate(-50%,0)}
 
+/* ===== HERO v6: "I've finished the syllabus" battery panel ===== */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dot-warn{background:#e0622a;box-shadow:0 0 10px rgba(224,98,42,.7)}
+.pill-x b{font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
+.hero h1.quote{font-size:clamp(40px,7vw,76px);letter-spacing:-.045em;max-width:640px}
+.hero .sub b{color:var(--txt);font-weight:600}
+.hero h1.quote,.hero .sub{text-wrap:balance}
+.bat-panel{margin:0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 40px 80px -44px rgba(17,20,39,.32);text-align:left;min-width:0}
+.bp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#eef4f2;min-width:0}
+.seg button{border:0;background:transparent;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--txt-2);white-space:nowrap;transition:background .35s var(--ease),color .35s}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.bgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bt{--c:#7a809a;--bg:#f7f8fa;--bd:#e7ebf0;--f:100%;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:13px;background:var(--bg);border:1px solid var(--bd);min-width:0;transition:background .5s,border-color .5s;transition-delay:calc(var(--i)*55ms)}
+.bt-top{display:flex;justify-content:space-between;gap:4px;font-size:11px;font-weight:600;color:var(--muted);line-height:1}
+.bt-w{color:var(--c);font-weight:700;transition:color .5s;transition-delay:calc(var(--i)*55ms)}
+.bcell{position:relative;width:40px;height:20px;border:2.5px solid var(--c);border-radius:6px;padding:2px;transition:border-color .5s;transition-delay:calc(var(--i)*55ms)}
+.bcell::after{content:"";position:absolute;right:-6px;top:4px;width:3px;height:7px;border-radius:0 2px 2px 0;background:var(--c)}
+.bcell i{display:block;height:100%;width:var(--f);border-radius:3px;background:var(--c);transition:width 1s cubic-bezier(.45,0,.2,1),background .5s;transition-delay:calc(var(--i)*55ms)}
+.bt-name{font-size:12px;font-weight:600;line-height:1.25;color:var(--txt);overflow-wrap:anywhere}
+.is-test .s-s{--c:#16855a;--bg:#effaf5;--bd:#cfeadf;--f:var(--lv)}
+.is-test .s-r{--c:#a86d00;--bg:#fff8ea;--bd:#f2dfb8;--f:var(--lv)}
+.is-test .s-w{--c:#c8323f;--bg:#fff0f1;--bd:#f4c6cb;--f:var(--lv)}
+.is-feel .w-test,.is-test .w-feel,.is-feel .f-test,.is-test .f-feel{display:none}
+.bp-foot{margin-top:10px;min-height:46px;display:flex;align-items:center;padding:8px 10px;border-radius:12px;background:#f7f8fa;font-size:13px;font-weight:600;color:var(--txt-2);transition:background .4s}
+.is-test .bp-foot{background:#eef1ff}
+.f-test{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.f-test b{color:var(--blue);font-size:12.5px;margin-right:2px}
+.pn{padding:5px 9px;border-radius:999px;background:#fff;border:1px solid #cdd5fd;font-size:12px;font-weight:600;color:var(--txt);white-space:nowrap}
+.pn em{font-style:normal;color:#c8323f;margin-left:3px}
+.memory{padding:56px 0 24px}
+.mem-grid{display:grid;gap:28px;align-items:center}
+@media (min-width:560px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:980px){
+  .bat-panel{padding:20px}
+  .bt{padding:12px;gap:10px}
+  .bcell{width:50px;height:24px;border-width:3px}
+  .bcell::after{right:-7px;top:5px;width:4px;height:8px}
+  .bt-name{font-size:13.5px}
+  .mem-grid{grid-template-columns:.8fr 1.2fr;gap:56px}
+  .memory{padding:72px 0 24px}
+}
+@media (max-width:380px){
+  .seg button{padding:0 10px;font-size:12.5px}
+  .bp-top .tag{display:none}
+}
 /* ============ WIDER SCREENS (mobile-first) ============ */
 @media (min-width:720px){
   .wrap{padding:0 28px}
@@ -451,8 +497,9 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
   .hero-left{display:contents}
   .hero .pill{order:1;justify-self:center}
   .hero h1{order:2;margin-bottom:22px}
-  .sig{order:3;margin-bottom:26px!important;padding:16px 14px 12px}
-  .hero .sub{order:4}
+  .sig{padding:16px 14px 12px}
+  .hero .sub{order:3;margin-bottom:22px}
+  .bat-panel{order:4;margin-bottom:24px}
   .hero .hero-cta{order:5;justify-self:center}
   .clock{order:6}
 }
@@ -495,21 +542,54 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-left">
-      <span class="pill up"><i class="dot" aria-hidden="true"></i><span><span class="pill-a">CBSE Class 12 Commerce</span> <span class="pill-x">· Business Studies first</span></span></span>
-      <h1 class="up d1"><span class="soft">Others help you study.</span>We measure what you <span class="grad">actually remember.</span></h1>
-      <p class="sub up d2">One full, timed test. A score in board marks. Your gaps exposed, and exactly what to revise next.</p>
+      <span class="pill up"><i class="dot dot-warn" aria-hidden="true"></i><span><span class="pill-a">CBSE Class 12 Commerce</span> <span class="pill-x">· Boards in <b id="bdays">58</b> days</span></span></span>
+      <h1 class="up d1 quote">&ldquo;I&rsquo;ve finished the syllabus.&rdquo;</h1>
+      <p class="sub up d2">Finished isn&rsquo;t remembered. <b>See what&rsquo;s running low.</b></p>
       <div class="ctas hero-cta up d3">
         <a class="btn btn-primary btn-xl" href="#try"><span class="sec" aria-hidden="true">15s</span>Try the 15-second question <span class="arr" aria-hidden="true">→</span></a>
         <a class="link-follow" data-follow href="https://www.instagram.com/rapidrevision.app/" target="_blank" rel="noopener">or follow for launch <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <div class="clock up d3">
-        <div class="clock-box" role="timer" aria-label="Countdown to board exams">
-          <div><b id="cd-d">00</b><span>Days</span></div><div><b id="cd-h">00</b><span>Hrs</span></div><div><b id="cd-m">00</b><span>Min</span></div><div><b id="cd-s">00</b><span>Sec</span></div>
-        </div>
-        <p class="clock-cap"><b>until board exams begin.</b>Opens in the first week of January.</p>
-      </div>
     </div>
 
+    <figure class="bat-panel is-test up d2" id="batPanel">
+      <div class="bp-top">
+        <div class="seg" role="group" aria-label="Compare how revision feels with what one test shows">
+          <button type="button" data-v="feel" aria-pressed="false">How it feels</button>
+          <button type="button" data-v="test" aria-pressed="true">After one test</button>
+        </div>
+        <span class="tag">Example</span>
+      </div>
+      <ol class="bgrid" aria-label="Business Studies chapters">
+        <li class="bt s-s" style="--lv:88%;--i:1"><span class="bt-top"><span>Ch 1</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Strong</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Nature of management</span></li>
+        <li class="bt s-s" style="--lv:83%;--i:2"><span class="bt-top"><span>Ch 2</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Strong</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Principles of management</span></li>
+        <li class="bt s-s" style="--lv:88%;--i:3"><span class="bt-top"><span>Ch 3</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Strong</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Business environment</span></li>
+        <li class="bt s-r" style="--lv:67%;--i:4"><span class="bt-top"><span>Ch 4</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Revise</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Planning</span></li>
+        <li class="bt s-s" style="--lv:75%;--i:5"><span class="bt-top"><span>Ch 5</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Strong</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Organising</span></li>
+        <li class="bt s-r" style="--lv:50%;--i:6"><span class="bt-top"><span>Ch 6</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Revise</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Staffing</span></li>
+        <li class="bt s-r" style="--lv:71%;--i:7"><span class="bt-top"><span>Ch 7</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Revise</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Directing</span></li>
+        <li class="bt s-r" style="--lv:70%;--i:8"><span class="bt-top"><span>Ch 8</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Revise</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Controlling</span></li>
+        <li class="bt s-r" style="--lv:55%;--i:9"><span class="bt-top"><span>Ch 9</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Revise</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Financial management</span></li>
+        <li class="bt s-w" style="--lv:42%;--i:10"><span class="bt-top"><span>Ch 10</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Weak</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Financial markets</span></li>
+        <li class="bt s-s" style="--lv:90%;--i:11"><span class="bt-top"><span>Ch 11</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Strong</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Marketing</span></li>
+        <li class="bt s-s" style="--lv:83%;--i:12"><span class="bt-top"><span>Ch 12</span><span class="bt-w"><span class="w-feel">Done</span><span class="w-test">Strong</span></span></span><span class="bcell" aria-hidden="true"><i></i></span><span class="bt-name">Consumer protection</span></li>
+      </ol>
+      <div class="bp-foot" aria-live="polite">
+        <span class="f-feel">Everything looks done.</span>
+        <span class="f-test"><b>Practise these next</b><span class="pn">Financial management <em>−4.5</em></span><span class="pn">Financial markets <em>−3.5</em></span><span class="pn">Organising <em>−2</em></span></span>
+      </div>
+      <figcaption class="sr-only">Example: before a test every chapter feels done. After one test, each chapter shows as strong, revise or weak, and the chapters costing the most marks come first.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ MEMORY (signature curve) ============ -->
+<section class="section memory" id="memory">
+  <div class="wrap mem-grid">
+    <div class="mem-copy">
+      <span class="kicker up"><svg class="mark" viewBox="0 0 40 14" aria-hidden="true"><path d="M1 3 C8 3 10 11 17 11 L19 11 C21 4 23 3 26 3 C31 3 34 6 39 6"/></svg>Why it happens</span>
+      <h2 class="h2 up d1">Everyone forgets. <span class="dim">The trick is catching it in time.</span></h2>
+      <p class="intro up d2">A chapter you finished fades within days. A check finds what slipped, targeted revision brings it back, and it holds for the exam.</p>
+    </div>
     <figure class="sig curve up d2" id="sigHero" style="margin:0">
       <div class="sig-top"><span class="sig-t">How much you'll recall on exam day</span><span class="tag">Illustrative</span></div>
       <svg class="rrc" viewBox="0 0 560 330" role="img" aria-label="Illustrative memory curve: after studying, memory fades. A baseline check finds the gaps; targeted revision lifts memory back up before the progress check and the board exam.">
@@ -749,7 +829,7 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
   $$('[data-follow-fb]').forEach(function(a){ a.href=FB_URL; a.target='_blank'; a.rel='noopener'; });
   var top=$('#top'); addEventListener('scroll',function(){top.classList.toggle('solid',scrollY>20)},{passive:true});
 
-  /* ---------- SIGNATURE CURVE (hero). Illustrative shape only: fade, baseline check, targeted revision, progress check. ---------- */
+  /* ---------- SIGNATURE CURVE (memory section). Illustrative shape only: fade, baseline check, targeted revision, progress check. ---------- */
   function drawSig(svg){
     var X0=46,W=490,Y0=22,H=246, x=function(t){return X0+t*W}, y=function(r){return Y0+(1-r/100)*H};
     var rAt=function(t0,t,r0,fl,k){return fl+(r0-fl)*Math.exp(-(t-t0)*k)};
@@ -800,12 +880,18 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
 
   /* hero */
   requestAnimationFrame(function(){ $$('.hero .up').forEach(function(e){e.classList.add('in')}); });
-  var playSig=drawSig($('#sigHero svg')); setTimeout(playSig, reduce?0:500);
+  var sigFig=$('#sigHero'), playSig=drawSig($('#sigHero svg'));
+  new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ o.disconnect(); setTimeout(playSig, reduce?0:250); } },{threshold:.35}).observe(sigFig);
+  /* battery panel: starts on "How it feels", then one test reveals the real levels */
+  var bp=$('#batPanel'), segs=$$('.seg button',bp), userTouched=false;
+  function setView(v){ bp.classList.toggle('is-feel',v==='feel'); bp.classList.toggle('is-test',v==='test'); segs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v===v ? 'true':'false'); }); }
+  segs.forEach(function(b){ b.addEventListener('click',function(){ userTouched=true; setView(b.dataset.v); }); });
+  if(!reduce){ setView('feel'); setTimeout(function(){ if(!userTouched) setView('test'); }, 2200); }
   /* board countdown */
-  var cd={d:$('#cd-d'),h:$('#cd-h'),m:$('#cd-m'),s:$('#cd-s')};
+  var bdays=$('#bdays');
   function tick(){ var s=Math.max(0,Math.floor((BOARDS-Date.now())/1000));
-    cd.d.textContent=pad(Math.floor(s/86400)); cd.h.textContent=pad(Math.floor(s%86400/3600)); cd.m.textContent=pad(Math.floor(s%3600/60)); cd.s.textContent=pad(s%60); }
-  tick(); setInterval(tick,1000);
+    bdays.textContent=Math.ceil(s/86400); }
+  tick(); setInterval(tick,60000);
 
   /* generic reveal */
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
