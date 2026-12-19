@@ -141,6 +141,11 @@ button{font:inherit;color:inherit}
   background:radial-gradient(closest-side,rgba(127,231,245,.55),rgba(9,212,190,.14) 50%,rgba(2,28,237,.05) 75%,transparent)}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:52px;align-items:center;text-align:center}
 .pill{display:inline-flex;align-items:center;gap:9px;height:30px;padding:0 13px 0 11px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.65);font-size:12.5px;font-weight:500;color:var(--txt-2)}
+.hero .pill{height:auto;min-height:30px;padding-top:5px;padding-bottom:5px;line-height:1.35;max-width:100%;text-align:center}
+.pill .dot{flex:none}
+.pill .pill-a,.pill .pill-x{white-space:nowrap}
+@media (max-width:440px){.pill{font-size:11.5px;gap:7px;padding:0 11px 0 10px;letter-spacing:-.005em}}
+@media (max-width:359px){.pill .pill-x{display:none}}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
 .hero h1{font-size:clamp(38px,6.2vw,74px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:20px auto 18px;max-width:760px}
@@ -482,7 +487,7 @@ footer img{width:96px;height:auto;mix-blend-mode:multiply;opacity:.85}
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-left">
-      <span class="pill up"><i class="dot" aria-hidden="true"></i>CBSE Class 12 Commerce · Business Studies first</span>
+      <span class="pill up"><i class="dot" aria-hidden="true"></i><span><span class="pill-a">CBSE Class 12 Commerce</span> <span class="pill-x">· Business Studies first</span></span></span>
       <h1 class="up d1"><span class="soft">Others help you study.</span>We measure what you <span class="grad">actually remember.</span></h1>
       <p class="sub up d2">One full, timed test. A score in board marks. Your gaps exposed, and exactly what to revise next.</p>
       <div class="ctas hero-cta up d3">
