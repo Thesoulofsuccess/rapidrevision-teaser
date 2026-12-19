@@ -237,6 +237,7 @@ button{font:inherit;color:inherit}
 .sig-cap i{display:inline-block;width:22px;height:0;border-top:3px solid}
 .k-main{border-image:linear-gradient(90deg,#021ced,#09d4be) 1}
 .k-fade{border-top:2.5px dashed rgba(74,80,107,.5)!important}
+.sig-cap i.k-gap{height:12px;border:0;border-radius:3px;background:rgba(9,212,190,.32)}
 .runner{fill:#fff;stroke:var(--teal);stroke-width:3;filter:drop-shadow(0 0 6px rgba(9,212,190,.9))}
 .mark{width:30px;height:11px;vertical-align:-1px;margin-right:8px;fill:none;stroke:var(--teal-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sig-mini{display:block;width:180px;height:auto;margin:0 auto 22px;overflow:visible}
@@ -258,7 +259,7 @@ button{font:inherit;color:inherit}
 .curve .gl{stroke:rgba(17,20,39,.07)}
 .curve .ln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .curve .fade-ln{stroke:rgba(74,80,107,.45);stroke-dasharray:6 7;stroke-width:2.5}
-.curve .area{opacity:0;transition:opacity 1s 2s}
+.curve .area{fill:rgba(9,212,190,.2);opacity:0;transition:opacity 1s 2.2s}
 .go .curve .area,.curve.go .area{opacity:1}
 .cm{opacity:0;transition:opacity .5s}
 .go .cm,.curve.go .cm{opacity:1}
@@ -435,15 +436,21 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
 .sc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted)}
 .sc-num{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-family:var(--display)}
 .sc-num b{font-size:clamp(76px,13vw,108px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.sc-num span{font-size:clamp(26px,4vw,34px);font-weight:700;color:var(--muted)}
+.sc-num span{font-size:clamp(26px,4vw,34px);font-weight:700;color:#5b6378}
 .sc-bar{margin-top:16px;height:10px;border-radius:999px;background:#fde8e9;overflow:hidden}
 .sc-bar i{display:block;height:100%;width:72.5%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width 1.5s cubic-bezier(.45,0,.2,1)}
 .sc-slip{margin:18px 0 10px;font-size:16px;font-weight:700;color:#c8323f}
 .sc-slip b{font-variant-numeric:tabular-nums}
 .sc-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.sc-rows li{display:flex;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:13px;background:#f7f8fa;font-size:15px;font-weight:600;line-height:1.25;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.sc-rows li{--c:#a86d00;--bg:#fff8ea;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:#f7f8fa;border-left:4px solid var(--c);font-size:15.5px;font-weight:600;line-height:1.25;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.sc-rows li.r-weak{--c:#c8323f;--bg:#fff0f1}
+.sc-rows .st{padding:4px 8px;border-radius:999px;background:var(--bg);color:var(--c);font-size:12px;font-weight:700}
+.sc-subj{color:var(--muted);font-weight:500}
+.sc-top>span:first-child{color:var(--txt)}
+.sc-note{margin-top:14px;font-size:12.5px;line-height:1.45;color:#5b6378}
+@media (max-width:480px){.sc-rows li{gap:8px;padding:12px 10px 12px 12px;font-size:15px}.sc-rows em{min-width:0}.sc-rows .mk{display:none}.sc-subj{display:block;font-size:12.5px;margin-top:3px}.sc-subj .sep{display:none}.sc-top{align-items:flex-start}}
 .sc-rows li{transition-delay:1.1s}.sc-rows li:nth-child(2){transition-delay:1.25s}.sc-rows li:nth-child(3){transition-delay:1.4s}
-.sc-rows em{font-style:normal;color:#c8323f;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-rows em{font-style:normal;color:#c8323f;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:84px;text-align:right}
 .score-card.pre .sc-bar i{width:0}
 .score-card.pre .sc-rows li{opacity:0;transform:translateY(8px)}
 .memory{padding:56px 0 24px}
@@ -526,7 +533,7 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
     <div class="hero-left">
       <span class="pill up"><i class="dot dot-warn" aria-hidden="true"></i><span><span class="pill-a">CBSE Class 12 Commerce</span> <span class="pill-x">· Boards in <b id="bdays">58</b> days</span></span></span>
       <h1 class="up d1">If the exam were tomorrow, <span class="grad">what would they score?</span></h1>
-      <p class="sub up d2">One timed test. <b>Find out before the board does.</b></p>
+      <p class="sub up d2">One timed test, marked like the board paper. <b>Find out what&rsquo;s slipping before the exam does.</b></p>
       <div class="ctas hero-cta up d3">
         <a class="btn btn-primary btn-xl" href="#try"><span class="sec" aria-hidden="true">15s</span>Try the 15-second question <span class="arr" aria-hidden="true">→</span></a>
         <a class="link-follow" data-follow href="https://www.instagram.com/rapidrevision.app/" target="_blank" rel="noopener">or follow for launch <span class="arr" aria-hidden="true">→</span></a>
@@ -534,16 +541,17 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
     </div>
 
     <figure class="score-card up d2" id="scoreCard">
-      <div class="sc-top"><span>Business Studies</span><span class="tag">Example</span></div>
+      <div class="sc-top"><span>Readiness score <span class="sc-subj"><span class="sep">· </span>Business Studies</span></span><span class="tag">Example</span></div>
       <div class="sc-num"><b id="scN">58</b><span>/ 80</span></div>
       <div class="sc-bar" aria-hidden="true"><i></i></div>
-      <p class="sc-slip"><b id="scLost">22</b> marks slipping. Here&rsquo;s where:</p>
+      <p class="sc-slip"><b id="scLost">22</b> marks slipping. Biggest gaps:</p>
       <ol class="sc-rows">
-        <li><span>Financial management</span><em>&minus;4.5</em></li>
-        <li><span>Financial markets</span><em>&minus;3.5</em></li>
-        <li><span>Organising</span><em>&minus;2</em></li>
+        <li class="r-rev"><span class="nm">Financial management</span><span class="st">Revise</span><em>&minus;4.5<span class="mk"> marks</span></em></li>
+        <li class="r-weak"><span class="nm">Financial markets</span><span class="st">Weak</span><em>&minus;3.5<span class="mk"> marks</span></em></li>
+        <li class="r-rev"><span class="nm">Directing</span><span class="st">Revise</span><em>&minus;2.5<span class="mk"> marks</span></em></li>
       </ol>
-      <figcaption class="sr-only">Example result: 58 out of 80 in Business Studies. 22 marks are slipping, most in Financial management (4.5 marks), Financial markets (3.5) and Organising (2).</figcaption>
+      <p class="sc-note">Your score on our test, marked the board&rsquo;s way. A readiness check, not a prediction of your board result.</p>
+      <figcaption class="sr-only">Example readiness score: 58 out of 80 in Business Studies. 22 marks are slipping, most in Financial management (4.5 marks, revise), Financial markets (3.5, weak) and Directing (2.5, revise).</figcaption>
     </figure>  </div>
 </section>
 
@@ -562,14 +570,14 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
           <linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#021ced"/><stop offset=".55" stop-color="#2a7df0"/><stop offset="1" stop-color="#09d4be"/></linearGradient>
           <linearGradient id="ha" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#09d4be" stop-opacity=".22"/><stop offset="1" stop-color="#09d4be" stop-opacity="0"/></linearGradient>
         </defs>
-        <g class="c-grid"></g><path class="area" fill="url(#ha)"/><path class="ln fade-ln"/><path class="ln main" stroke="url(#hg)"/><g class="c-marks"></g>
+        <g class="c-grid"></g><path class="area"/><path class="ln fade-ln"/><path class="ln main" stroke="url(#hg)"/><g class="c-marks"></g>
       </svg>
       <ol class="steps" id="steps" aria-label="The learning journey">
         <li data-s="1"><b>1</b><span>Memory fades</span></li>
         <li data-s="2"><b>2</b><span>Targeted revision</span></li>
         <li data-s="3"><b>3</b><span>Recall holds</span></li>
       </ol>
-      <figcaption class="sig-cap"><span><i class="k-fade"></i>No revision</span><span><i class="k-main"></i>Check, revise, re-check</span></figcaption>
+      <figcaption class="sig-cap"><span><i class="k-fade"></i>No revision</span><span><i class="k-main"></i>Check, revise, re-check</span><span><i class="k-gap"></i>What revision saves</span></figcaption>
     </figure>
   </div>
 </section>
@@ -581,10 +589,9 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
     <span class="kicker up"><svg class="mark" viewBox="0 0 40 14" aria-hidden="true"><path d="M1 3 C8 3 10 11 17 11 L19 11 C21 4 23 3 26 3 C31 3 34 6 39 6"/></svg>Why Rapid Revision</span>
     <h2 class="h2 up d1">More content won't save your marks. <span class="dim">Knowing your gaps will.</span></h2>
     <div class="why">
-      <div class="why-row up"><p class="them"><span>Others help you study.</span></p><div><p class="us">We measure what you <em>actually remember.</em></p><p class="proof">A full, timed test, scored out of the board's 80 marks.</p></div></div>
-      <div class="why-row up"><p class="them"><span>Others give you questions.</span></p><div><p class="us">We expose your <em>knowledge gaps.</em></p><p class="proof">Every question is tagged to a concept, so you see which ones you keep missing.</p></div></div>
-      <div class="why-row up"><p class="them"><span>Others show a score.</span></p><div><p class="us">We show what <em>needs attention.</em></p><p class="proof">Every chapter rated strong, revise or weak, weighted by its board marks.</p></div></div>
-      <div class="why-row up"><p class="them"><span>Others give you content.</span></p><div><p class="us">We tell you <em>what to revise next.</em></p><p class="proof">Your top chapters, ranked by the marks they're costing you.</p></div></div>
+      <div class="why-row up"><p class="them"><span>Others help you study.</span></p><div><p class="us">We measure what you <em>actually remember.</em></p><p class="proof">One full, timed test, marked out of 80 the way the board marks it.</p></div></div>
+      <div class="why-row up"><p class="them"><span>Others give you questions.</span></p><div><p class="us">We show which <em>concepts you keep missing.</em></p><p class="proof">Every question is tagged to a concept, so a wrong answer points to a gap, not just a lost mark.</p></div></div>
+      <div class="why-row up"><p class="them"><span>Others give you a score.</span></p><div><p class="us">We tell you <em>what to revise next.</em></p><p class="proof">Chapters ranked by the marks they&rsquo;re costing you, so tonight&rsquo;s revision goes where it pays most.</p></div></div>
     </div>
   </div>
 </section>
@@ -804,7 +811,9 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
     var fade='M'+x(tB)+' '+y(rB)+seg(tB,1,rB,20,5.4);
     var q=function(s){return svg.querySelector(s)};
     q('.main').setAttribute('d',main); q('.fade-ln').setAttribute('d',fade);
-    q('.area').setAttribute('d',main+' L'+x(1)+' '+y(0)+' L'+x(0)+' '+y(0)+' Z');
+    // shaded gap between "check, revise, re-check" and "no revision": what targeted revision saves
+    var rev=''; for(var t=1;t>=tB-1e-9;t-=.01){ rev+=' L'+x(t).toFixed(1)+' '+y(rAt(tB,t,rB,20,5.4)).toFixed(1); }
+    q('.area').setAttribute('d','M'+x(tB)+' '+y(rB)+' C'+x(tB+.03)+' '+y(rB)+' '+x(tR-.035)+' '+y(90)+' '+x(tR)+' '+y(90)+seg(tR,1,90,58,1.3)+rev+' Z');
     var rEnd=rAt(tB,1,rB,20,5.4);
     // Labels are sized from the chart's rendered width so they stay ~13px on screen at any width and never collide.
     function labels(){
@@ -818,6 +827,7 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
         '<g class="cm" style="transition-delay:1.7s"><text x="'+(x(tR)+10)+'" y="'+(y(90)-12)+'" fill="#05907f"'+st(fs)+'>targeted revision</text></g>'+
         '<g class="cm" style="transition-delay:2.3s"><circle cx="'+x(tP)+'" cy="'+y(rP)+'" r="7" stroke="#05907f"/><text x="'+(X0+W)+'" y="'+(y(rP)+14+fs)+'" fill="#05907f" text-anchor="end"'+st(fs)+'>Progress check</text></g>'+
         '<g class="cm" style="transition-delay:2.6s"><text x="'+(X0+W)+'" y="'+(y(rEnd)-10)+'" fill="#7a809a" text-anchor="end"'+st(fs,500)+'>no revision</text></g>'+
+        '<g class="cm" style="transition-delay:3s"><text x="'+x(.7)+'" y="'+(y(42)+fs*.35)+'" fill="#05907f" text-anchor="middle"'+st(fs,700)+'>what revision saves</text></g>'+
         '<circle class="runner" r="6" cx="'+cx+'" cy="'+cy+'" style="opacity:'+op+'"/>';
       dot=q('.runner');
     }
@@ -863,7 +873,7 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
 
   /* ---------- journey visuals ---------- */
   // Example chapter data (80 board marks; mirrors the Test Result Design example: 58/80, top-3 marks lost)
-  var CH=[['Nature & Significance',8,7],['Principles of Mgmt',6,5],['Business Environment',4,3.5],['Planning',6,4],['Organising',8,6],['Staffing',4,2],['Directing',7,5],['Controlling',5,3.5],['Financial Management',10,5.5],['Financial Markets',6,2.5],['Marketing',10,9],['Consumer Protection',6,5]];
+  var CH=[['Nature & Significance',8,7],['Principles of Mgmt',6,5],['Business Environment',4,3.5],['Planning',6,4],['Organising',8,6],['Staffing',4,2],['Directing',7,4.5],['Controlling',5,3.5],['Financial Management',10,5.5],['Financial Markets',6,2.5],['Marketing',10,9.5],['Consumer Protection',6,5]];
   var PAL=['#021ced','#1d3cf0','#3a5cf3','#2a7df0','#1aa0e0','#09bfd0','#09d4be','#2bd9a8','#5ad79a','#8fd88a','#b7d97f','#d6d478'];
 
   var runners={
@@ -902,7 +912,7 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
       };
     },
     rank:function(card){
-      var rows=[['Nature & Significance',8,7],['Marketing',10,9],['Organising',8,6],['Planning',6,4],['Financial Management',10,5.5],['Financial Markets',6,2.5]];
+      var rows=[['Nature & Significance',8,7],['Marketing',10,9.5],['Organising',8,6],['Planning',6,4],['Financial Management',10,5.5],['Financial Markets',6,2.5]];
       var list=$('#plist',card), H=46;
       list.innerHTML=rows.map(function(r){ var p=Math.round(r[2]/r[1]*100), c=col(p);
         return '<div class="prow" data-lost="'+(r[1]-r[2])+'" data-max="'+r[1]+'"><span class="rk"></span><span class="nm">'+r[0]+'</span><span class="s-bar"><i style="--w:'+p+'%;--c:'+c+'"></i></span><span class="lb" style="--c:'+c+'">'+lab(p)+' '+p+'%</span></div>'; }).join('');
@@ -948,7 +958,10 @@ footer .about{flex-basis:100%;margin:0 0 6px;max-width:68ch;font-size:13px;line-
     opts.forEach(function(o){ o.disabled=true; if(o.dataset.ok==='1') o.classList.add('ok'); else if(o!==btn) o.classList.add('dim'); });
     if(btn&&!ok) btn.classList.add('bad');
     var v=$('#verdict'); v.textContent= ok?'Correct.':(btn?'Not quite.':"Time's up."); v.className= ok?'ok':'bad';
-    $('#took').textContent= btn ? 'Answered in '+took+'s' : 'No answer in 15s';
+    var names=['Planning','Directing','Controlling','Staffing'];
+    $('#took').textContent= !btn ? 'No answer in 15s: treated as a gap.'
+      : ok ? (took<6 ? 'Answered in '+took+'s. Fast and right: a secure concept.' : 'Answered in '+took+'s. Right, but hesitant: worth a quick revisit.')
+      : 'You picked '+names[opts.indexOf(btn)]+', in '+took+'s.';
     var st=$('#iSt'); st.className='st '+(ok?'ok':'bad'); st.textContent= ok?'✓ Got it':'✕ To revisit';
     var pick=btn?opts.indexOf(btn):-1;
     $$('.oth').forEach(function(o){ o.classList.toggle('picked', +o.dataset.o===pick); });
