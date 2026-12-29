@@ -16,6 +16,37 @@
     });
   });
 
+  // Home opening: count the example score up and the days down, once. With reduced motion, nothing moves.
+  var still=!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var roll=function(el,from,to,ms,wait){
+    if(still){ el.textContent=to; return; }
+    el.textContent=from;
+    setTimeout(function(){
+      var t0=performance.now();
+      var step=function(t){ var k=Math.min(1,Math.max(0,(t-t0)/ms)); k=1-Math.pow(1-k,3); el.textContent=Math.round(from+(to-from)*k); if(k<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      setTimeout(function(){ el.textContent=to; },ms+400); // always ends on the real number
+    },wait);
+  };
+  var count=$('#count');
+  if(count){
+    var day=864e5,today=Math.floor((Date.now()+198e5)/day); // calendar days in India (UTC+5:30)
+    var next=count.dataset.dates.split(';').map(function(x){ x=x.split('|'); return {n:Date.parse(x[0]+'T00:00:00Z')/day-today,on:x[2],text:x[3]}; }).filter(function(x){ return x.n>0; })[0];
+    if(!next) count.hidden=true;
+    else{
+      var num=d.createElement('b'),txt=d.createElement('span'),on=d.createElement('small');
+      txt.textContent=(next.n===1?'day ':'days ')+next.text; on.textContent=next.on; txt.appendChild(on);
+      count.textContent=''; count.appendChild(num); count.appendChild(txt);
+      roll(num,next.n+12,next.n,1100,500);
+    }
+  }
+  var deck=$('#deck');
+  if(deck){
+    var play=function(){ deck.classList.remove('wait'); deck.classList.add('play'); var n=$('.n',deck); roll(n,0,+n.dataset.to,1300,350); };
+    if(still||!('IntersectionObserver' in window)){ /* finished state is already in the page */ }
+    else{ deck.classList.add('wait'); $('.n',deck).textContent='0'; var seen=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ seen.disconnect(); play(); } },{threshold:.25}); seen.observe(deck); }
+  }
+
   var quiz=$('#quiz');
   if(quiz){
     var opts=$$('.opt',quiz),why=$('.why',quiz),verdict=$('.verdict',quiz),clock=$('.clock',quiz),left=15,timer=null,done=false;
