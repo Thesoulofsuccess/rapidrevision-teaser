@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rapidrevision.app/</loc>
-    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://rapidrevision.app/how-it-works</loc>
+  </url>
+  <url>
+    <loc>https://rapidrevision.app/subjects</loc>
+  </url>
+  <url>
+    <loc>https://rapidrevision.app/about</loc>
+  </url>
+  <url>
+    <loc>https://rapidrevision.app/faq</loc>
   </url>
 </urlset>
