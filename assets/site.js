@@ -36,6 +36,41 @@
     });
   });
 
+  /* home: days left and the example score count once. With reduced motion, nothing moves. */
+  var still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function roll(el, from, to, ms){
+    if (still) { el.textContent = to; return; }
+    var t0 = performance.now();
+    el.textContent = from;
+    requestAnimationFrame(function step(t){
+      var k = Math.min(1, Math.max(0, (t - t0) / ms)); k = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * k); if (k < 1) requestAnimationFrame(step);
+    });
+    setTimeout(function(){ el.textContent = to; }, ms + 400); /* always ends on the real number */
+  }
+  var count = $('#count');
+  if (count) {
+    var DAY = 864e5, today = Math.floor((Date.now() + 198e5) / DAY); /* calendar days in India */
+    var next = count.dataset.dates.split(';').map(function(x){ x = x.split('|'); return { n: Date.parse(x[0] + 'T00:00:00Z') / DAY - today, text: x[1], on: x[2] }; }).filter(function(x){ return x.n > 0; })[0];
+    if (!next) count.hidden = true;
+    else {
+      var row = $('p', count), num = document.createElement('b'), txt = document.createElement('span'), on = document.createElement('small');
+      txt.textContent = (next.n === 1 ? 'day ' : 'days ') + next.text; on.textContent = next.on; txt.appendChild(on);
+      row.textContent = ''; row.appendChild(num); row.appendChild(document.createTextNode(' ')); row.appendChild(txt);
+      roll(num, next.n + 12, next.n, 1100);
+    }
+  }
+  var score = $('#result');
+  if (score && !still && 'IntersectionObserver' in window) {
+    var sn = $('#scoreN'), end = +sn.textContent;
+    score.classList.add('wait'); sn.textContent = '0';
+    var seen = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return;
+      seen.disconnect(); score.classList.add('play'); score.classList.remove('wait'); roll(sn, 0, end, 1300);
+    }, { threshold: .4 });
+    seen.observe(score);
+  }
+
   /* 15-second question: the clock runs only while the question is on screen */
   var quiz = $('#quiz');
   if (quiz) {

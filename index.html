@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,16 +45,25 @@
   </div>
 </header>
 <main id="main">
+<section class="banner">
+  <div class="banner-art"><img src="/assets/home-banner.webp" srcset="/assets/home-banner-800.webp 800w, /assets/home-banner.webp 1197w" sizes="(max-width:1099px) 125vw, 1050px" width="1197" height="773" alt="A student at her desk with a book open, looking up as she recalls an answer" fetchpriority="high"></div>
+  <div class="w"><div class="banner-copy">
+    <p class="lb">For students preparing for board exams</p>
+    <h1><span>Revise.</span> <span>Recall.</span> <span class="rep">Repeat.<svg viewBox="0 0 360 50" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path pathLength="1" stroke-width="9" d="M6 40C90 14 220 6 350 12"/><path pathLength="1" stroke-width="7" d="M350 12C280 18 210 28 146 44C200 38 250 38 304 39"/></svg></span></h1>
+    <p class="p">A calm way to see where you stand, and to firm up what you’ve learned, one chapter at a time.</p>
+    <div class="btns"><a class="btn btn-teal" href="#try">Try a 15-second question</a><a class="btn btn-ghost" href="/how-it-works">See how it works</a></div>
+  </div></div>
+</section>
+
+<section class="count" id="count" data-dates="2027-02-16|to revise at your own pace|CBSE board exams begin on 16 February 2027;2027-04-01|to revise at your own pace|The Business Studies board exam is on 1 April 2027">
+  <div class="w"><p><span>CBSE board exams begin on 16 February 2027</span></p></div>
+</section>
+
 <section class="sec hero">
   <div class="w">
     <div class="hero-copy">
-      <p class="lb">For students preparing for board exams</p>
-      <h1 class="h1">When you’ve read a chapter three times, it’s hard to tell how much you’ll remember</h1>
+      <h2 class="h2">When you’ve read a chapter three times, it’s hard to tell how much you’ll remember</h2>
       <p class="p">That’s normal. Pages you’ve gone over many times start to feel familiar, and familiar feels like learned. In the exam you need to bring the answer back without the page in front of you. That’s a skill you can practise.</p>
-      <div class="btns" style="margin-top:6px">
-        <a class="btn btn-blue" href="/how-it-works">See how it works</a>
-        <a class="btn btn-line" href="#try">Try a question</a>
-      </div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="note">
@@ -101,10 +110,10 @@
   <div class="o">D. Scalar chain</div>
   <div class="cta">Next question</div>
 </div></div><div><h3>1. Take a timed test</h3><p>Answer from memory, one chapter at a time, with the clock running.</p></div></div>
-      <div class="feat"><div class="phone" role="img" aria-label="Example result: 58 out of 80 marks. Planning 6 of 7, strong. Staffing 4 of 7, revise. Directing 3 of 7, practise next."><div class="scr" aria-hidden="true">
+      <div class="feat"><div class="phone" id="result" role="img" aria-label="Example result: 58 out of 80 marks. Planning 6 of 7, strong. Staffing 4 of 7, revise. Directing 3 of 7, practise next."><div class="scr" aria-hidden="true">
   <div class="row"><b>Your result</b><span class="ex">Example</span></div>
   <div class="box">
-    <div class="big">58<small> / 80 marks</small></div>
+    <div class="big"><span id="scoreN">58</span><small> / 80 marks</small></div>
     <div class="bar" style="height:7px"><i style="width:72.5%"></i></div>
     <span style="color:var(--txt-2)">Each chapter counts by its share of the board paper.</span>
   </div>
@@ -230,6 +239,6 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=9" defer></script>
 </body>
 </html>

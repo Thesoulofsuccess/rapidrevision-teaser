@@ -322,3 +322,48 @@ footer .legal{flex-basis:100%;border-top:1px solid rgba(255,255,255,.08);padding
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* home banner: the social cover picture, with the punch line as live text */
+.banner{position:relative;overflow:hidden;background:#080C27;color:var(--d-ink)}
+.banner .w{position:relative;display:flex;align-items:center;min-height:clamp(500px,40vw,680px);padding-top:48px;padding-bottom:48px}
+.banner-copy{display:flex;flex-direction:column;gap:20px;width:min(500px,44%)}
+.banner .lb{color:var(--d-teal)}
+.banner h1{margin:0;font-weight:800;font-size:clamp(38px,5vw,68px);line-height:1.08;letter-spacing:-.035em}
+.banner h1 span{display:inline-block}
+.banner h1 .rep{position:relative;display:table;color:var(--d-teal);font-size:1.22em;padding-bottom:.42em}
+.banner h1 svg{position:absolute;left:0;bottom:0;width:86%;height:auto}
+.banner .p{color:#C9CBDA;font-size:18px}
+.banner .btn-teal{background:var(--d-teal);color:var(--navy)}
+.banner-art{position:absolute;right:0;top:0;bottom:0;aspect-ratio:1197/773}
+.banner-art img{width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+@media (max-width:1099px){
+  .banner .w{min-height:0;padding-top:40px;padding-bottom:8px}
+  .banner-copy{width:100%;gap:18px}
+  .banner h1{font-size:clamp(38px,11.5vw,64px)}
+  .banner{display:flex;flex-direction:column}
+  .banner-art{position:relative;order:2;width:100%;aspect-ratio:1/.82;max-height:560px}
+  .banner-art img{object-position:46% 100%}
+}
+@media (min-width:600px) and (max-width:1099px){.banner-art{aspect-ratio:1197/773}}
+@media (prefers-reduced-motion:no-preference){
+  .banner h1 span{animation:rise .6s both cubic-bezier(.2,.7,.2,1)}
+  .banner h1 span:nth-child(2){animation-delay:.25s}.banner h1 .rep{animation-delay:.5s}
+  .banner h1 path{stroke-dasharray:1;animation:swoosh .5s both 1s ease-out}
+  .banner h1 path+path{animation-delay:1.45s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes swoosh{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+
+/* days left */
+.count{background:var(--teal-tint)}
+.count[hidden]{display:none}
+.count p{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 0;font-size:17px;line-height:1.4;font-weight:700}
+.count b{flex:none;min-width:66px;padding:6px 12px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;font-size:28px;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums}
+.count small{display:block;font-size:14.5px;font-weight:500;color:var(--txt-2)}
+
+/* example score card: counts up once when it comes into view */
+#result.wait .bar i{width:0!important}
+#result.wait .list div{opacity:0;transform:translateX(14px)}
+#result.play .bar i{transition:width 1.3s cubic-bezier(.2,.7,.2,1) .2s}
+#result.play .list div{transition:opacity .5s,transform .5s}
+#result.play .list div:nth-child(1){transition-delay:.9s}#result.play .list div:nth-child(2){transition-delay:1.15s}#result.play .list div:nth-child(3){transition-delay:1.4s}
