@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 </header>
 <main id="main">
 <section class="banner">
-  <div class="banner-art"><img src="/assets/home-banner.webp" srcset="/assets/home-banner-800.webp 800w, /assets/home-banner.webp 1197w" sizes="(max-width:1099px) 125vw, 1050px" width="1197" height="773" alt="A student at her desk with a book open, looking up as she recalls an answer" fetchpriority="high"></div>
+  <div class="banner-art" data-loop="/assets/home-banner-loop.mp4" data-loop-small="/assets/home-banner-loop-960.mp4"><img src="/assets/home-banner-smile.webp" srcset="/assets/home-banner-smile-960.webp 960w, /assets/home-banner-smile.webp 1536w" sizes="(max-width:1099px) 100vw, 1020px" width="1536" height="1024" alt="A smiling student at her desk with a book open, looking up as she remembers an answer" fetchpriority="high"></div>
   <div class="w"><div class="banner-copy">
     <p class="lb">For students preparing for board exams</p>
     <h1><span>Revise.</span> <span>Recall.</span> <span class="rep">Repeat.<svg viewBox="0 0 360 50" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path pathLength="1" stroke-width="9" d="M6 40C90 14 220 6 350 12"/><path pathLength="1" stroke-width="7" d="M350 12C280 18 210 28 146 44C200 38 250 38 304 39"/></svg></span></h1>
@@ -130,7 +130,7 @@
   <div class="rank"><b class="n">2</b><span><b>Financial management</b><small>3.5 of 7.5 marks to gain</small></span></div>
   <div class="dark">
     <span style="font-weight:600">Level 2 check</span>
-    <div class="n">58 <span>→ 67</span></div>
+    <div class="n">58 <span>→ <span id="gainN">67</span></span></div>
     <span class="g">▲ 9 marks since your first check</span>
     <span class="m">New questions in Level 2, so the result shows what you’ve learned.</span>
   </div>
@@ -239,6 +239,6 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/assets/site.js?v=9" defer></script>
+<script src="/assets/site.js?v=10" defer></script>
 </body>
 </html>

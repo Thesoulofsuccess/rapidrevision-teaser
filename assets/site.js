@@ -71,6 +71,45 @@
     seen.observe(score);
   }
 
+  /* home banner: play the short loop over the still picture. Skipped with reduced motion or data saver. */
+  var art = $('.banner-art[data-loop]');
+  if (art && !still && !(navigator.connection && navigator.connection.saveData)) {
+    var v = document.createElement('video'), pb = document.createElement('button'), held = false, inSight = true;
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.src = art.offsetWidth * (window.devicePixelRatio || 1) > 1000 ? art.dataset.loop : art.dataset.loopSmall;
+    pb.type = 'button'; pb.className = 'loop-btn';
+    var icon = function(){
+      pb.setAttribute('aria-label', held ? 'Play animation' : 'Pause animation');
+      pb.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + (held ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z') + '"/></svg>';
+    };
+    var go = function(){ if (held || !inSight) { v.pause(); return; } var pr = v.play(); if (pr) pr.catch(function(){}); };
+    pb.addEventListener('click', function(){ held = !held; icon(); go(); });
+    v.addEventListener('playing', function(){ if (!pb.parentNode) { v.classList.add('on'); icon(); art.appendChild(pb); } });
+    art.appendChild(v); go();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inSight = es[0].isIntersecting; go(); }).observe(art);
+  }
+
+  /* light motion down the page: plays once per item, and only for items still below the screen */
+  if (!still && 'IntersectionObserver' in window) {
+    var onSight = function(el, share, fn){ var o = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: share }); o.observe(el); };
+    var below = function(el){ return el.getBoundingClientRect().top > window.innerHeight; };
+    $$('main .sec .h2, .grid4 > .card, .grid3 > .card, .feat, .quiz, .step-copy, .step-art, .rp-steps li, .pview, #early .card, .close .w').forEach(function(el){
+      if (!below(el)) return;
+      var nth = el.matches('.card, .feat, .rp-steps li') ? [].indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty('--d', Math.min(nth, 4) * .1 + 's'); el.classList.add('rv');
+      onSight(el, .1, function(){ el.classList.add('in'); setTimeout(function(){ el.classList.remove('rv', 'in'); }, 1400); });
+    });
+    $$('.hero-art, .phones .scr').forEach(function(el){
+      if (el.getBoundingClientRect().top < window.innerHeight * .8) return;
+      $$('.note i', el).forEach(function(x, i){ x.style.setProperty('--i', i); });
+      $$('.recall li, .recall .end, .rank, .dark', el).forEach(function(x, i){ x.style.setProperty('--i', i); });
+      el.classList.add('wait');
+      var gain = $('#gainN', el); if (gain) gain.textContent = '58';
+      onSight(el, .45, function(){ el.classList.add('play'); el.classList.remove('wait'); if (gain) setTimeout(function(){ roll(gain, 58, 67, 1100); }, 1000); });
+    });
+  }
+
   /* 15-second question: the clock runs only while the question is on screen */
   var quiz = $('#quiz');
   if (quiz) {
