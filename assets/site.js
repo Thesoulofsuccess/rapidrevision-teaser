@@ -36,6 +36,80 @@
     });
   });
 
+  /* home: days left and the example score count once. With reduced motion, nothing moves. */
+  var still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function roll(el, from, to, ms){
+    if (still) { el.textContent = to; return; }
+    var t0 = performance.now();
+    el.textContent = from;
+    requestAnimationFrame(function step(t){
+      var k = Math.min(1, Math.max(0, (t - t0) / ms)); k = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * k); if (k < 1) requestAnimationFrame(step);
+    });
+    setTimeout(function(){ el.textContent = to; }, ms + 400); /* always ends on the real number */
+  }
+  var count = $('#count');
+  if (count) {
+    var DAY = 864e5, today = Math.floor((Date.now() + 198e5) / DAY); /* calendar days in India */
+    var next = count.dataset.dates.split(';').map(function(x){ x = x.split('|'); return { n: Date.parse(x[0] + 'T00:00:00Z') / DAY - today, text: x[1], on: x[2] }; }).filter(function(x){ return x.n > 0; })[0];
+    if (!next) count.hidden = true;
+    else {
+      var row = $('p', count), num = document.createElement('b'), txt = document.createElement('span'), on = document.createElement('small');
+      txt.textContent = (next.n === 1 ? 'day ' : 'days ') + next.text; on.textContent = next.on; txt.appendChild(on);
+      row.textContent = ''; row.appendChild(num); row.appendChild(document.createTextNode(' ')); row.appendChild(txt);
+      roll(num, next.n + 12, next.n, 1100);
+    }
+  }
+  var score = $('#result');
+  if (score && !still && 'IntersectionObserver' in window) {
+    var sn = $('#scoreN'), end = +sn.textContent;
+    score.classList.add('wait'); sn.textContent = '0';
+    var seen = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return;
+      seen.disconnect(); score.classList.add('play'); score.classList.remove('wait'); roll(sn, 0, end, 1300);
+    }, { threshold: .4 });
+    seen.observe(score);
+  }
+
+  /* home banner: play the short loop over the still picture. Skipped with reduced motion or data saver. */
+  var art = $('.banner-art[data-loop]');
+  if (art && !still && !(navigator.connection && navigator.connection.saveData)) {
+    var v = document.createElement('video'), pb = document.createElement('button'), held = false, inSight = true;
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.src = art.offsetWidth * (window.devicePixelRatio || 1) > 1000 ? art.dataset.loop : art.dataset.loopSmall;
+    pb.type = 'button'; pb.className = 'loop-btn';
+    var icon = function(){
+      pb.setAttribute('aria-label', held ? 'Play animation' : 'Pause animation');
+      pb.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + (held ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z') + '"/></svg>';
+    };
+    var go = function(){ if (held || !inSight) { v.pause(); return; } var pr = v.play(); if (pr) pr.catch(function(){}); };
+    pb.addEventListener('click', function(){ held = !held; icon(); go(); });
+    v.addEventListener('playing', function(){ if (!pb.parentNode) { v.classList.add('on'); icon(); art.appendChild(pb); } });
+    art.appendChild(v); go();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inSight = es[0].isIntersecting; go(); }).observe(art);
+  }
+
+  /* light motion down the page: plays once per item, and only for items still below the screen */
+  if (!still && 'IntersectionObserver' in window) {
+    var onSight = function(el, share, fn){ var o = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: share }); o.observe(el); };
+    var below = function(el){ return el.getBoundingClientRect().top > window.innerHeight; };
+    $$('main .sec .h2, .grid4 > .card, .grid3 > .card, .feat, .quiz, .step-copy, .step-art, .rp-steps li, .pview, #early .card, .close .w').forEach(function(el){
+      if (!below(el)) return;
+      var nth = el.matches('.card, .feat, .rp-steps li') ? [].indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty('--d', Math.min(nth, 4) * .1 + 's'); el.classList.add('rv');
+      onSight(el, .1, function(){ el.classList.add('in'); setTimeout(function(){ el.classList.remove('rv', 'in'); }, 1400); });
+    });
+    $$('.hero-art, .phones .scr').forEach(function(el){
+      if (el.getBoundingClientRect().top < window.innerHeight * .8) return;
+      $$('.note i', el).forEach(function(x, i){ x.style.setProperty('--i', i); });
+      $$('.recall li, .recall .end, .rank, .dark', el).forEach(function(x, i){ x.style.setProperty('--i', i); });
+      el.classList.add('wait');
+      var gain = $('#gainN', el); if (gain) gain.textContent = '58';
+      onSight(el, .45, function(){ el.classList.add('play'); el.classList.remove('wait'); if (gain) setTimeout(function(){ roll(gain, 58, 67, 1100); }, 1000); });
+    });
+  }
+
   /* 15-second question: the clock runs only while the question is on screen */
   var quiz = $('#quiz');
   if (quiz) {
